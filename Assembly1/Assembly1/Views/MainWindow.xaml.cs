@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Assembly1.Services.Plugins;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +20,9 @@ namespace Assembly1
         public MainWindow()
         {
             InitializeComponent();
+
+            PluginManager pluginManager = new PluginManager();
+            pluginManager.Manage();
         }
     }
 }
