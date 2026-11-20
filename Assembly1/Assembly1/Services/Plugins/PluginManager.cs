@@ -12,13 +12,14 @@
         private PluginDirectoryWatcher pluginDirectoryWatcher;
         private PluginLoader pluginLoader;
         private PluginAnalyzer pluginAnalyzer;
-        private List<Type> ourAttributeTypes;
+        private List<PluginInfo> pluginTypes;
 
-        public PluginManager()
+        public PluginManager(List<PluginInfo> pluginInfo)
         {
             this.pluginDirectoryWatcher = new PluginDirectoryWatcher();
             this.pluginLoader = new PluginLoader();
             this.pluginAnalyzer = new PluginAnalyzer();
+            this.pluginTypes = pluginInfo;
         }
 
         public void Manage()
@@ -39,7 +40,8 @@
         private void OnAssemblyFound(object? sender, AssemblyFoundEventArgs eventArgs)
         {
             Assembly assembly = pluginLoader.Load(eventArgs.AssemblyPath);
-            List<PluginTypeInfo> ourAttributeTypes = pluginAnalyzer.Analyze(assembly);
+            pluginTypes.Add(
+                new PluginInfo(assembly, eventArgs.AssemblyPath, pluginAnalyzer.Analyze(assembly)));
         }
     }
 }
