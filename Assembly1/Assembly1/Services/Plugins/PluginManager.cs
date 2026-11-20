@@ -24,7 +24,10 @@
 
         public void Manage()
         {
-            string directoryPath = string.Empty;
+            string directoryPath = GetPluginDirectoryPath();
+
+            this.pluginDirectoryWatcher.AssemblyFound += OnAssemblyFound;
+            this.pluginDirectoryWatcher.Start(directoryPath);
 
             string[] files = Directory.GetFiles(directoryPath, "*.dll");
 
@@ -32,9 +35,14 @@
             {
                 OnAssemblyFound(this, new AssemblyFoundEventArgs(file));
             }
+        }
 
-            this.pluginDirectoryWatcher.AssemblyFound += OnAssemblyFound;
-            this.pluginDirectoryWatcher.Start(directoryPath);
+        private string GetPluginDirectoryPath()
+        {
+            return Path.Combine(
+                AppContext.BaseDirectory,
+                "Plugins");
+
         }
 
         private void OnAssemblyFound(object? sender, AssemblyFoundEventArgs eventArgs)
