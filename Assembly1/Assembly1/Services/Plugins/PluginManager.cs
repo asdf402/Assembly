@@ -1,6 +1,7 @@
 ﻿namespace Assembly1.Services.Plugins
 {
-    using System.Diagnostics;
+    using Assembly1.Models;
+    using System.IO;
     using System.Reflection;
 
     /// <summary>
@@ -8,16 +9,37 @@
     /// </summary>
     public class PluginManager
     {
+        private PluginDirectoryWatcher pluginDirectoryWatcher;
         private PluginLoader pluginLoader;
+        private PluginAnalyzer pluginAnalyzer;
+        private List<Type> ourAttributeTypes;
 
         public PluginManager()
         {
-            pluginLoader = new PluginLoader();
+            this.pluginDirectoryWatcher = new PluginDirectoryWatcher();
+            this.pluginLoader = new PluginLoader();
+            this.pluginAnalyzer = new PluginAnalyzer();
         }
 
         public void Manage()
         {
-            Assembly assembly = pluginLoader.Load("C:\\Users\\karlk\\programing-training\\programmieren-WH\\Assembly\\Assembly1\\Tests\\Plugin\\bin\\Debug\\Plugin.dll");
+            string directoryPath = string.Empty;
+
+            string[] files = Directory.GetFiles(directoryPath, "*.dll");
+
+            foreach (string file in files)
+            {
+                OnAssemblyFound(this, new AssemblyFoundEventArgs(file));
+            }
+
+            this.pluginDirectoryWatcher.AssemblyFound += OnAssemblyFound;
+            this.pluginDirectoryWatcher.Start(directoryPath);
+        }
+
+        private void OnAssemblyFound(object? sender, AssemblyFoundEventArgs eventArgs)
+        {
+            Assembly assembly = pluginLoader.Load(eventArgs.AssemblyPath);
+            List<PluginTypeInfo> ourAttributeTypes = pluginAnalyzer.Analyze(assembly);
         }
     }
 }
