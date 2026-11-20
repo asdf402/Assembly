@@ -10,16 +10,16 @@ namespace Assembly1.Models
         private Type type;
         private string name;
         private string description;
-        private Func<MethodInfo[]> getMethods;
-        private Func<ConstructorInfo[]> getConstructors;
+        private MethodInfo[] methodInfos;
+        private ConstructorInfo[] constructorInfos;
 
-        public PluginTypeInfo(Type type, string name, string description, Func<MethodInfo[]> getMethods, Func<ConstructorInfo[]> getConstructors)
+        public PluginTypeInfo(Type type, string name, string description, MethodInfo[] methodInfos, ConstructorInfo[] constructorInfos)
         {
             this.type = type;
             this.name = name;
             this.description = description;
-            this.getMethods = getMethods;
-            this.getConstructors = getConstructors;
+            this.methodInfos = methodInfos;
+            this.constructorInfos = constructorInfos;
         }
     }
 }

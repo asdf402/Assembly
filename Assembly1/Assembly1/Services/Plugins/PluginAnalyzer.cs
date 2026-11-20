@@ -24,8 +24,8 @@
                         type,
                         attribute.Name,
                         attribute.Description,
-                        type.GetMethods,
-                        type.GetConstructors));
+                        type.GetMethods(),
+                        type.GetConstructors()));
                 }
             }
 
