@@ -1,6 +1,7 @@
 ﻿namespace Assembly1.Services.Plugins
 {
     using System.IO;
+    using System.Windows.Ink;
 
     /// <summary>
     /// neue dll erkennen
@@ -39,6 +40,7 @@
         {
             if (this.fileSystemWatcher == null)
             {
+                this.isDisposed = true;
                 return;
             }
 
