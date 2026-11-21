@@ -4,6 +4,7 @@
     using System.IO;
     using System.Reflection;
     using Assembly1.Stores;
+    using System.Diagnostics;
 
     /// <summary>
     /// koordiniert den plugin ablauf
@@ -15,7 +16,6 @@
         private PluginAnalyzer pluginAnalyzer;
         private PluginStore plugins;
         private bool isDisposed;
-        private readonly object syncroot;
 
         public PluginManager(PluginStore plugins)
         {
@@ -24,11 +24,15 @@
             this.pluginAnalyzer = new PluginAnalyzer();
             this.plugins = plugins;
             this.isDisposed = false;
-            this.syncroot = new object();
         }
 
         public void Manage()
         {
+            if (isDisposed)
+            {
+                return;
+            }
+
             string directoryPath = GetPluginDirectoryPath();
 
             this.pluginDirectoryWatcher.AssemblyFound += OnAssemblyFound;
@@ -62,11 +66,12 @@
             try
             {
                 Assembly assembly = pluginLoader.Load(eventArgs.AssemblyPath);
+                List<PluginTypeInfo> pluginTypeInfos = pluginAnalyzer.Analyze(assembly);
 
-                List<PluginTypeInfo> pluginTypeInfos;
-                lock (this.syncroot)
+                if (pluginTypeInfos.Count == 0)
                 {
-                    pluginTypeInfos = pluginAnalyzer.Analyze(assembly);
+                    Debug.WriteLine("das assembly hat niergendst unser attribut");
+                    return;
                 }
 
                 plugins.Add(
@@ -74,13 +79,8 @@
             }
             catch (Exception)
             {
-                throw new Exception("fehler beim gefundenen assembly");
+                // show in the ui that the dll was wrong or smth
             }
-            finally
-            {
-                pluginDirectoryWatcher.Dispose();
-            }
-
         }
     }
 }

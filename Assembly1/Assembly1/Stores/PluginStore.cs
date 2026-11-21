@@ -1,6 +1,7 @@
 ﻿namespace Assembly1.Stores
 {
     using Assembly1.Models;
+    using System.Diagnostics;
 
     public class PluginStore
     {
@@ -42,6 +43,7 @@
 
         private void FirePluginAdded(PluginInfo addedPlugin)
         {
+            Debug.WriteLine($"pluggin added: {addedPlugin.FilePath}");
             this.PluginAdded?.Invoke(this, new PluginAddedEventArgs(addedPlugin));
         }
 

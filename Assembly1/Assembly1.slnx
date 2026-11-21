@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Assembly1/Assembly1.csproj" />
   <Project Path="Attributes/Attributes.csproj" Id="2a5914bb-dd1c-437f-8ead-9dc871bae4b6" />
+  <Project Path="Tests/ClassLibrary1/ClassLibrary1.csproj" Id="48a8ccc7-5050-4f9e-964c-f376f59a60bd" />
   <Project Path="Tests/Plugin/Plugin.csproj" Id="e370805e-3558-4a3a-8725-c3c1bc9d9f7e" />
 </Solution>

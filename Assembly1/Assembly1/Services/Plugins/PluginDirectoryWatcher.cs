@@ -1,5 +1,6 @@
 ﻿namespace Assembly1.Services.Plugins
 {
+    using System.Diagnostics;
     using System.IO;
     using System.Windows.Ink;
 
@@ -53,6 +54,7 @@
         private void OnAssemblyCreated(object sender, FileSystemEventArgs assemblyInfo)
         {
             FireAssemblyFound(assemblyInfo.FullPath);
+            Debug.WriteLine("assembly hinzugefügt: " + assemblyInfo.FullPath);
         }
 
         private void FireAssemblyFound(string assemblyPath)
