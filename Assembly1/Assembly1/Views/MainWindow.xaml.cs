@@ -18,5 +18,10 @@ namespace Assembly1
             this.pluginManager = new PluginManager(new PluginStore());
             pluginManager.Manage();
         }
+
+        private void PluginView_Loaded(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

@@ -1,12 +1,26 @@
-﻿<Window x:Class="Assembly1.Views.PluginView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Assembly1.Views"
-        mc:Ignorable="d"
-        Title="PluginView" Height="450" Width="800">
-    <Grid>
-        
+﻿<UserControl
+    x:Class="Assembly1.Views.PluginView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Assembly1.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Grid Background="LightGray">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Content="Plugin Explorer" />
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <Label Content="File name:" />
+            <ComboBox
+                MinWidth="100"
+                DisplayMemberPath="FileName"
+                ItemsSource="{Binding Plugins}"
+                SelectedItem="{Binding SelectedPlugin}" />
+        </StackPanel>
     </Grid>
-</Window>
+</UserControl>
