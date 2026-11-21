@@ -3,23 +3,28 @@
     using Assembly1.Models;
     using System.IO;
     using System.Reflection;
+    using Assembly1.Stores;
 
     /// <summary>
     /// koordiniert den plugin ablauf
     /// </summary>
-    public class PluginManager
+    public class PluginManager : IDisposable
     {
         private PluginDirectoryWatcher pluginDirectoryWatcher;
         private PluginLoader pluginLoader;
         private PluginAnalyzer pluginAnalyzer;
-        private List<PluginInfo> plugins;
+        private PluginStore plugins;
+        private bool isDisposed;
+        private readonly object syncroot;
 
-        public PluginManager(List<PluginInfo> plugins)
+        public PluginManager(PluginStore plugins)
         {
             this.pluginDirectoryWatcher = new PluginDirectoryWatcher();
             this.pluginLoader = new PluginLoader();
             this.pluginAnalyzer = new PluginAnalyzer();
             this.plugins = plugins;
+            this.isDisposed = false;
+            this.syncroot = new object();
         }
 
         public void Manage()
@@ -37,6 +42,13 @@
             }
         }
 
+        public void Dispose()
+        {
+            this.pluginDirectoryWatcher.AssemblyFound -= OnAssemblyFound;
+            this.pluginDirectoryWatcher.Dispose();
+            this.isDisposed = true;
+        }
+
         private string GetPluginDirectoryPath()
         {
             return Path.Combine(
@@ -47,9 +59,28 @@
 
         private void OnAssemblyFound(object? sender, AssemblyFoundEventArgs eventArgs)
         {
-            Assembly assembly = pluginLoader.Load(eventArgs.AssemblyPath);
-            pluginTypes.Add(
-                new PluginInfo(assembly, eventArgs.AssemblyPath, pluginAnalyzer.Analyze(assembly)));
+            try
+            {
+                Assembly assembly = pluginLoader.Load(eventArgs.AssemblyPath);
+
+                List<PluginTypeInfo> pluginTypeInfos;
+                lock (this.syncroot)
+                {
+                    pluginTypeInfos = pluginAnalyzer.Analyze(assembly);
+                }
+
+                plugins.Add(
+                    new PluginInfo(assembly, eventArgs.AssemblyPath, pluginTypeInfos));
+            }
+            catch (Exception)
+            {
+                throw new Exception("fehler beim gefundenen assembly");
+            }
+            finally
+            {
+                pluginDirectoryWatcher.Dispose();
+            }
+
         }
     }
 }
