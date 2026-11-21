@@ -12,14 +12,14 @@
         private PluginDirectoryWatcher pluginDirectoryWatcher;
         private PluginLoader pluginLoader;
         private PluginAnalyzer pluginAnalyzer;
-        private List<PluginInfo> pluginTypes;
+        private List<PluginInfo> plugins;
 
-        public PluginManager(List<PluginInfo> pluginInfo)
+        public PluginManager(List<PluginInfo> plugins)
         {
             this.pluginDirectoryWatcher = new PluginDirectoryWatcher();
             this.pluginLoader = new PluginLoader();
             this.pluginAnalyzer = new PluginAnalyzer();
-            this.pluginTypes = pluginInfo;
+            this.plugins = plugins;
         }
 
         public void Manage()
