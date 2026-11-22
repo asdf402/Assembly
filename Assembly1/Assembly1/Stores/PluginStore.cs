@@ -43,7 +43,7 @@
 
         private void FirePluginAdded(PluginInfo addedPlugin)
         {
-            Debug.WriteLine($"pluggin added: {addedPlugin.FilePath}");
+            Debug.WriteLine($"pluggin hinzugefügt: {addedPlugin.FileName}");
             this.PluginAdded?.Invoke(this, new PluginAddedEventArgs(addedPlugin));
         }
 

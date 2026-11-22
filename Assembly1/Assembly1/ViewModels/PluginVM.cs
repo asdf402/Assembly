@@ -1,5 +1,6 @@
 ﻿using Assembly1.Models;
 using Assembly1.Stores;
+using System.Diagnostics;
 
 namespace Assembly1.ViewModels
 {
@@ -18,7 +19,6 @@ namespace Assembly1.ViewModels
 
         public PluginInfo? SelectedPlugin
         {
-
             get
             {
                 return this.selectedPlugin;
@@ -31,7 +31,8 @@ namespace Assembly1.ViewModels
                 }
 
                 this.selectedPlugin = value;
-                OnPropertyChanged(nameof(this.selectedPlugin));
+                Debug.WriteLine("ausgewähltes plugin: " + value?.FileName);
+                OnPropertyChanged(nameof(this.SelectedPlugin));
             }
         }
 

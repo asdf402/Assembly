@@ -6,7 +6,6 @@
     xmlns:local="clr-namespace:Assembly1"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:views="clr-namespace:Assembly1.Views"
-    xmlns:vm="clr-namespace:Assembly1.ViewModels"
     Title="MainWindow"
     Width="800"
     Height="450"
@@ -22,21 +21,21 @@
         <views:PluginView
             Grid.Row="0"
             Margin="10"
-            Loaded="PluginView_Loaded" />
+            DataContext="{Binding PluginVM}" />
 
         <views:MethodView
             Grid.Row="1"
             Margin="10"
-            Loaded="PluginView_Loaded" />
+            DataContext="{Binding MethodVM}" />
 
         <views:VariableView
             Grid.Row="2"
             Margin="10"
-            Loaded="PluginView_Loaded" />
+            DataContext="{Binding VariableVM}" />
 
         <views:LogView
             Grid.Row="3"
             Margin="10"
-            Loaded="PluginView_Loaded" />
+            DataContext="{Binding LogVM}" />
     </Grid>
 </Window>

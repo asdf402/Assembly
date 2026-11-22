@@ -61,8 +61,14 @@
 
         }
 
-        private void OnAssemblyFound(object? sender, AssemblyFoundEventArgs eventArgs)
+        private async void OnAssemblyFound(object? sender, AssemblyFoundEventArgs eventArgs)
         {
+            bool IsFileAvailable = await IsFileAvailableAsync(eventArgs.AssemblyPath);
+            if (!IsFileAvailable)
+            {
+                return;
+            }
+
             try
             {
                 Assembly assembly = pluginLoader.Load(eventArgs.AssemblyPath);
@@ -77,10 +83,41 @@
                 plugins.Add(
                     new PluginInfo(assembly, eventArgs.AssemblyPath, pluginTypeInfos));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // show in the ui that the dll was wrong or smth
+                Debug.WriteLine(
+                    $"Fehler beim Laden von {eventArgs.AssemblyPath}: {ex}");
             }
+        }
+
+        private async Task<bool> IsFileAvailableAsync(string filePath)
+        {
+            const short retryAmount = 5;
+
+            for (int retryAttempt = 0; retryAttempt < retryAmount; retryAttempt++)
+            {
+                try
+                {
+                    using FileStream fileStream = new FileStream(
+                        filePath,
+                        FileMode.Open,
+                        FileAccess.Read,
+                        FileShare.None);
+                    return true;
+                }
+                catch (IOException)
+                {
+                    if (retryAttempt == retryAmount - 1)
+                    {
+                        return false;
+                    }
+
+                    await Task.Delay(200);
+                }
+            }
+
+            return false;
         }
     }
 }

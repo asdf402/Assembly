@@ -54,7 +54,7 @@
         private void OnAssemblyCreated(object sender, FileSystemEventArgs assemblyInfo)
         {
             FireAssemblyFound(assemblyInfo.FullPath);
-            Debug.WriteLine("assembly hinzugefügt: " + assemblyInfo.FullPath);
+            Debug.WriteLine("assembly erkannt: " + assemblyInfo.FullPath);
         }
 
         private void FireAssemblyFound(string assemblyPath)

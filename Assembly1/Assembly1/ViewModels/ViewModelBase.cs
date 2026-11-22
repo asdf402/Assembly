@@ -10,7 +10,7 @@ namespace Assembly1.ViewModels
         {
             PropertyChanged?.Invoke(
                 this,
-                new PropertyChangedEventArgs(nameof(propertyName)));
+                new PropertyChangedEventArgs(propertyName));
         }
     }
 }

@@ -1,10 +1,17 @@
-﻿using System;
+﻿using Assembly1.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Assembly1.ViewModels
 {
-    internal class MethodVM
+    public class MethodVM
     {
+        private PluginInfo? selectedPlugin;
+
+        public MethodVM(PluginInfo? selectedPlugin)
+        {
+            this.selectedPlugin = selectedPlugin;
+        }
     }
 }
