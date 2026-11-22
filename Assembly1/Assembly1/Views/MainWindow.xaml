@@ -6,6 +6,7 @@
     xmlns:local="clr-namespace:Assembly1"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:views="clr-namespace:Assembly1.Views"
+    xmlns:vm="clr-namespace:Assembly1.ViewModels"
     Title="MainWindow"
     Width="800"
     Height="450"
