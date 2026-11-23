@@ -19,13 +19,14 @@ namespace Assembly1
         {
             base.OnStartup(e);
 
+            SelectionStore selectionStore = new SelectionStore();
             PluginStore pluginStore = new PluginStore();
             pluginManager = new PluginManager(pluginStore);
 
-            PluginVM pluginVM = new PluginVM(pluginStore);
-            MethodVM methodVM = new MethodVM(pluginVM.SelectedPlugin);
-            VariableVM variableVM = new VariableVM(pluginVM.SelectedPlugin);
-            LogVM logVM = new LogVM(pluginVM.SelectedPlugin);
+            PluginVM pluginVM = new PluginVM(pluginStore, selectionStore);
+            MethodVM methodVM = new MethodVM(selectionStore);
+            VariableVM variableVM = new VariableVM();
+            LogVM logVM = new LogVM();
             MainWindowVM mainWindowVM = new MainWindowVM(
                 pluginVM,
                 methodVM,

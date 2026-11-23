@@ -7,19 +7,23 @@ namespace Assembly1.Models
     /// </summary>
     public class PluginTypeInfo
     {
-        private Type type;
-        private string name;
-        private string description;
-        private MethodInfo[] methodInfos;
-        private ConstructorInfo[] constructorInfos;
+        public Type Type { get; }
+
+        public string Name { get; }
+
+        public string Description { get; }
+
+        public MethodInfo[] MethodInfos { get; }
+
+        public ConstructorInfo[] ConstructorInfos { get; }
 
         public PluginTypeInfo(Type type, string name, string description, MethodInfo[] methodInfos, ConstructorInfo[] constructorInfos)
         {
-            this.type = type;
-            this.name = name;
-            this.description = description;
-            this.methodInfos = methodInfos;
-            this.constructorInfos = constructorInfos;
+            this.Type = type;
+            this.Name = name;
+            this.Description = description;
+            this.MethodInfos = methodInfos;
+            this.ConstructorInfos = constructorInfos;
         }
     }
 }

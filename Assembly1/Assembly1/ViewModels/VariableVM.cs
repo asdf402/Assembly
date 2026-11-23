@@ -7,11 +7,5 @@ namespace Assembly1.ViewModels
 {
     public class VariableVM
     {
-        private PluginInfo? selectedPlugin;
-
-        public VariableVM(PluginInfo? selectedPlugin)
-        {
-            this.selectedPlugin = selectedPlugin;
-        }
     }
 }

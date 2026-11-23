@@ -7,11 +7,5 @@ namespace Assembly1.ViewModels
 {
     public class LogVM
     {
-        private PluginInfo? selectedPlugin;
-
-        public LogVM(PluginInfo? selectedPlugin)
-        {
-            this.selectedPlugin = selectedPlugin;
-        }
     }
 }
