@@ -11,6 +11,7 @@
             <RowDefinition Height="auto" />
             <RowDefinition Height="auto" />
             <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
 
         <StackPanel
@@ -39,5 +40,35 @@
                 ItemsSource="{Binding Constructors}"
                 SelectedItem="{Binding SelectedConstructor}" />
         </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Vertical">
+            <Label Content="Parameter:" />
+            <ListBox
+                MinHeight="50"
+                ItemsSource="{Binding Parameters}"
+                SelectedItem="{Binding SelectedParameter}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto" />
+                                <ColumnDefinition Width="auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock
+                                Grid.Column="0"
+                                Margin="5,0,0,0"
+                                Text="{Binding ParameterType}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="5,0,5,0"
+                                Text="{Binding Name}" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+
+
     </Grid>
 </UserControl>

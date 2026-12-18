@@ -10,6 +10,8 @@ namespace Assembly1.Stores
         private PluginTypeInfo? selectedClass;
         private ConstructorInfo? selectedConstructor;
         private MethodInfo? selectedMethod;
+        private ParameterInfo? selectedParameter;
+        private StoredVariable? selectedVariable;
 
         public PluginInfo? SelectedPlugin
         {
@@ -63,7 +65,8 @@ namespace Assembly1.Stores
                 }
 
                 this.selectedMethod = value;
-                this.SelectedConstructor = null;
+                this.SelectedParameter = null;
+                this.selectedConstructor = null;
                 FireSelectionChanged(nameof(this.SelectedMethod));
             }
         }
@@ -82,8 +85,44 @@ namespace Assembly1.Stores
                 }
 
                 this.selectedConstructor = value;
-                this.SelectedMethod = null;
+                this.SelectedParameter = null;
+                this.selectedMethod = null;
                 FireSelectionChanged(nameof(this.SelectedConstructor));
+            }
+        }
+
+        public ParameterInfo? SelectedParameter
+        {
+            get
+            {
+                return this.selectedParameter;
+            }
+            set
+            {
+                if (this.selectedParameter == value)
+                {
+                    return;
+                }
+
+                this.selectedParameter = value;
+                FireSelectionChanged(nameof(this.SelectedParameter));
+            }
+        }
+
+        public StoredVariable? SelectedVariable
+        {
+            get
+            {
+                return this.selectedVariable;
+            }
+            set
+            {
+                if (this.selectedVariable == value)
+                {
+                    return;
+                }
+
+                this.selectedVariable = value;
             }
         }
 

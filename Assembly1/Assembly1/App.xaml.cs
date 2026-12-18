@@ -1,10 +1,7 @@
 ﻿using Assembly1.Services.Plugins;
 using Assembly1.Stores;
 using Assembly1.ViewModels;
-using System.Configuration;
-using System.Data;
 using System.Windows;
-using System.Windows.Input;
 
 namespace Assembly1
 {
@@ -20,12 +17,13 @@ namespace Assembly1
             base.OnStartup(e);
 
             SelectionStore selectionStore = new SelectionStore();
+            VariableStore variableStore = new VariableStore();
             PluginStore pluginStore = new PluginStore();
             pluginManager = new PluginManager(pluginStore);
 
             PluginVM pluginVM = new PluginVM(pluginStore, selectionStore);
             MethodVM methodVM = new MethodVM(selectionStore);
-            VariableVM variableVM = new VariableVM();
+            VariableVM variableVM = new VariableVM(variableStore, selectionStore);
             LogVM logVM = new LogVM();
             MainWindowVM mainWindowVM = new MainWindowVM(
                 pluginVM,

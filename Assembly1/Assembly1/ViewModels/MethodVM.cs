@@ -8,6 +8,7 @@ namespace Assembly1.ViewModels
     public class MethodVM : ViewModelBase
     {
         private SelectionStore selectionStore;
+        private Dictionary<ParameterInfo, StoredVariable> matchedParameter;
 
         public PluginTypeInfo? SelectedClass
         {
@@ -84,6 +85,35 @@ namespace Assembly1.ViewModels
             }
         }
 
+        public ParameterInfo[]? Parameters
+        {
+            get
+            {
+                if (this.selectionStore.SelectedMethod != null)
+                {
+                    return this.selectionStore.SelectedMethod.GetParameters();
+                }
+                else if (this.selectionStore.SelectedConstructor != null)
+                {
+                    return this.selectionStore.SelectedConstructor.GetParameters();
+                }
+
+                return null;
+            }
+        }
+
+        public ParameterInfo? SelectedParameter
+        {
+            get
+            {
+                return this.selectionStore.SelectedParameter;
+            }
+            set
+            {
+                this.selectionStore.SelectedParameter = value;
+            }
+        }
+
         public MethodVM(SelectionStore selectionStore)
         {
             this.selectionStore = selectionStore;
@@ -102,6 +132,16 @@ namespace Assembly1.ViewModels
                 case nameof(selectionStore.SelectedClass):
                     OnPropertyChanged(nameof(this.Methods));
                     OnPropertyChanged(nameof(this.Constructors));
+                    break;
+
+                case nameof(selectionStore.SelectedMethod):
+                    OnPropertyChanged(nameof(this.SelectedConstructor));
+                    OnPropertyChanged(nameof(this.Parameters));
+                    break;
+
+                case nameof(selectionStore.SelectedConstructor):
+                    OnPropertyChanged(nameof(this.SelectedMethod));
+                    OnPropertyChanged(nameof(this.Parameters));
                     break;
             }
         }

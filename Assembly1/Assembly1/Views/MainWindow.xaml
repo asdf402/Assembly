@@ -10,32 +10,34 @@
     Width="800"
     Height="450"
     mc:Ignorable="d">
-    <Grid Margin="10" Background="White">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-            <RowDefinition Height="auto" />
-        </Grid.RowDefinitions>
+    <ScrollViewer CanContentScroll="True">
+        <Grid Margin="10" Background="White">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
 
-        <views:PluginView
-            Grid.Row="0"
-            Margin="10"
-            DataContext="{Binding PluginVM}" />
+            <views:PluginView
+                Grid.Row="0"
+                Margin="10"
+                DataContext="{Binding PluginVM}" />
 
-        <views:MethodView
-            Grid.Row="1"
-            Margin="10"
-            DataContext="{Binding MethodVM}" />
+            <views:MethodView
+                Grid.Row="1"
+                Margin="10"
+                DataContext="{Binding MethodVM}" />
 
-        <views:VariableView
-            Grid.Row="2"
-            Margin="10"
-            DataContext="{Binding VariableVM}" />
+            <views:VariableView
+                Grid.Row="2"
+                Margin="10"
+                DataContext="{Binding VariableVM}" />
 
-        <views:LogView
-            Grid.Row="3"
-            Margin="10"
-            DataContext="{Binding LogVM}" />
-    </Grid>
+            <views:LogView
+                Grid.Row="3"
+                Margin="10"
+                DataContext="{Binding LogVM}" />
+        </Grid>
+    </ScrollViewer>
 </Window>
